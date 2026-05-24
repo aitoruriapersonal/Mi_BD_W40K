@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Serve frontend build files directly if they exist
+RewriteCond %{REQUEST_URI} ^/frontend/dist/
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Redirect API requests to backend
+RewriteCond %{REQUEST_URI} ^/api
+RewriteRule ^api/(.*)$ backend/index.php [QSA,L]
+
+# Fallback to frontend build if present
+RewriteCond %{DOCUMENT_ROOT}/frontend/dist/index.html -f
+RewriteRule ^ frontend/dist/index.html [L]
+
+# Default fallback to backend entrypoint
+RewriteRule ^ backend/index.php [QSA,L]
